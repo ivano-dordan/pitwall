@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>PitWall – Leaderboard</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Titillium+Web:ital,wght@0,400;0,600;0,700;0,900;1,700;1,900&amp;family=Inter:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0;background:#0B0B0F}
+a{color:#FF5A68}a:hover{color:#FF8A94}
+button{font:inherit;cursor:pointer}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; position: relative; overflow: hidden; background: #0B0B0F; color: #F4F4F6; font-family: Inter, sans-serif; display: flex; flex-direction: column; padding-bottom: 76px">
+<header style="flex: none; padding: 52px 20px 0; display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; align-items: flex-end; justify-content: space-between">
+<h1 style="margin: 0; font-family: 'Titillium Web', sans-serif; font-weight: 900; font-style: italic; font-size: 32px; line-height: 1; text-transform: uppercase">Leaderboard</h1>
+<span style="font-size: 13px; color: #A4A4B2">9 players</span>
+</div>
+<div role="group" aria-label="Standings period" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px; padding: 4px; background: #16161D; border-radius: 8px">
+<button type="button" onClick="{{showSeason}}" aria-pressed="{{seasonPressed}}" style="height: 40px; border: 0; border-radius: 6px; background: {{seasonBg}}; color: {{seasonFg}}; font-weight: 600; font-size: 14px">2026 Season</button>
+<button type="button" onClick="{{showRace}}" aria-pressed="{{racePressed}}" style="height: 40px; border: 0; border-radius: 6px; background: {{raceBg}}; color: {{raceFg}}; font-weight: 600; font-size: 14px">Last race</button>
+</div>
+<div style="font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #A4A4B2">{{subtitle}}</div>
+</header>
+<section aria-label="Top three" style="flex: none; padding: 14px 20px 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; align-items: end">
+<sc-for list="{{top}}" as="p" hint-placeholder-count="3">
+<div style="display: flex; flex-direction: column; align-items: center; gap: 6px">
+<div style="width: 52px; height: 52px; border-radius: 26px; box-sizing: border-box; border: 3px solid {{p.team}}; background: #1F1F28; display: flex; align-items: center; justify-content: center; font-family: 'Titillium Web', sans-serif; font-weight: 700; font-size: 18px">{{p.initials}}</div>
+<span style="font-size: 13px; font-weight: 600; max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{p.name}}</span>
+<span style="font-family: 'Titillium Web', sans-serif; font-weight: 700; font-size: 15px; color: #A4A4B2">{{p.pts}} pts</span>
+<div style="width: 100%; height: {{p.h}}; background: #16161D; border-top: 3px solid {{p.medal}}; border-radius: 4px 4px 0 0; display: flex; justify-content: center; padding-top: 6px; box-sizing: border-box">
+<span style="font-family: 'Titillium Web', sans-serif; font-weight: 900; font-style: italic; font-size: 20px; line-height: 1; color: {{p.medal}}">{{p.pos}}</span>
+</div>
+</div>
+</sc-for>
+</section>
+<ol style="list-style: none; margin: 0; padding: 12px 20px 16px; flex: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 6px; border-top: 1px solid #24242E">
+<sc-for list="{{rest}}" as="r" hint-placeholder-count="6">
+<li style="flex: none; min-height: 56px; box-sizing: border-box; display: flex; align-items: center; gap: 12px; padding: 0 14px; background: {{r.bg}}; border: 1px solid {{r.border}}; border-radius: 6px">
+<span style="width: 26px; font-family: 'Titillium Web', sans-serif; font-weight: 900; font-style: italic; font-size: 18px; color: #A4A4B2; font-variant-numeric: tabular-nums">{{r.pos}}</span>
+<span aria-hidden="true" style="width: 4px; height: 26px; background: {{r.team}}; border-radius: 2px"></span>
+<span style="flex: 1; min-width: 0; display: flex; align-items: center; gap: 8px">
+<span style="font-size: 15px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{r.name}}</span>
+<sc-if value="{{r.you}}" hint-placeholder-val="{{ false }}"><span style="font-family: 'Titillium Web', sans-serif; font-weight: 700; font-size: 11px; letter-spacing: 0.1em; background: #D7102B; color: #FFFFFF; padding: 2px 6px; border-radius: 3px">YOU</span></sc-if>
+</span>
+<span style="font-family: 'Titillium Web', sans-serif; font-weight: 700; font-size: 17px; font-variant-numeric: tabular-nums">{{r.pts}}</span>
+</li>
+</sc-for>
+</ol>
+<nav aria-label="Main" style="position: absolute; left: 0; right: 0; bottom: 0; height: 76px; background: #111117; border-top: 1px solid #24242E; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); padding: 0 6px 12px; box-sizing: border-box">
+<a href="Home.dc.html" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; text-decoration: none; color: #9A9AA8; font: 600 11px Inter, sans-serif; border-top: 3px solid transparent"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"></path></svg>Home</a>
+<a href="Predict.dc.html" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; text-decoration: none; color: #9A9AA8; font: 600 11px Inter, sans-serif; border-top: 3px solid transparent"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V4M5 4h12l-2.5 4L17 12H5"></path></svg>Predict</a>
+<a href="Leaderboard.dc.html" aria-current="page" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; text-decoration: none; color: #F4F4F6; font: 600 11px Inter, sans-serif; border-top: 3px solid #D7102B"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8M12 16v5M7 4h10v5a5 5 0 0 1-10 0zM7 6H4v1a3 3 0 0 0 3 3M17 6h3v1a3 3 0 0 1-3 3"></path></svg>Leaders</a>
+<a href="History.dc.html" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; text-decoration: none; color: #9A9AA8; font: 600 11px Inter, sans-serif; border-top: 3px solid transparent"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg>History</a>
+<a href="Profile.dc.html" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; text-decoration: none; color: #9A9AA8; font: 600 11px Inter, sans-serif; border-top: 3px solid transparent"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"></circle><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"></path></svg>Profile</a>
+</nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { mode: 'season' };
+  }
+  renderVals() {
+    const players = [
+      { name: 'slipstream_sara', team: '#E8002D', season: 214, race: 10 },
+      { name: 'drs_marko', team: '#FF8000', season: 203, race: 23 },
+      { name: 'pitwall_ana', team: '#27F4D2', season: 191, race: 13 },
+      { name: 'ivano', team: '#FF8000', season: 186, race: 16, you: true },
+      { name: 'undercut_luka', team: '#3671C6', season: 172, race: 6 },
+      { name: 'lapone_petra', team: '#64C4FF', season: 158, race: 3 },
+      { name: 'boxbox_filip', team: '#229971', season: 141, race: 3 },
+      { name: 'apex_hunter', team: '#FF87BC', season: 127, race: 0 },
+      { name: 'kerb_rider', team: '#B6BABD', season: 98, race: 0 }
+    ];
+    const season = this.state.mode === 'season';
+    const key = season ? 'season' : 'race';
+    const ranked = players.slice().sort((a, b) => b[key] - a[key]).map((p, i) => ({
+      ...p, pts: p[key], pos: 'P' + (i + 1), you: !!p.you,
+      initials: p.name.replace(/[^a-z]/gi, ' ').trim().split(/\s+/).map((w) => w[0]).join('').slice(0, 2).toUpperCase(),
+      bg: p.you ? '#1C1C25' : '#16161D', border: p.you ? '#D7102B' : '#2A2A35'
+    }));
+    const medals = ['#F5C542', '#C9CED6', '#D08A4E'];
+    const hs = ['48px', '34px', '24px'];
+    const top = [1, 0, 2].map((i) => ({ ...ranked[i], medal: medals[i], h: hs[i] }));
+    const on = { bg: '#2A2A35', fg: '#F4F4F6' }, off = { bg: 'transparent', fg: '#A4A4B2' };
+    return {
+      top, rest: ranked.slice(3),
+      subtitle: season ? 'After 24 of 24 rounds' : 'Abu Dhabi GP · Round 24',
+      seasonBg: season ? on.bg : off.bg, seasonFg: season ? on.fg : off.fg, seasonPressed: season ? 'true' : 'false',
+      raceBg: season ? off.bg : on.bg, raceFg: season ? off.fg : on.fg, racePressed: season ? 'false' : 'true',
+      showSeason: () => this.setState({ mode: 'season' }),
+      showRace: () => this.setState({ mode: 'race' })
+    };
+  }
+}
+</script>
+</body>
+</html>

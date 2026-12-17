@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>PitWall – Prediction history</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Titillium+Web:ital,wght@0,400;0,600;0,700;0,900;1,700;1,900&amp;family=Inter:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0;background:#0B0B0F}
+a{color:#FF5A68}a:hover{color:#FF8A94}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; position: relative; overflow: hidden; background: #0B0B0F; color: #F4F4F6; font-family: Inter, sans-serif; display: flex; flex-direction: column; padding-bottom: 76px">
+<header style="flex: none; padding: 52px 20px 0; display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; align-items: flex-end; justify-content: space-between">
+<h1 style="margin: 0; font-family: 'Titillium Web', sans-serif; font-weight: 900; font-style: italic; font-size: 32px; line-height: 1; text-transform: uppercase">My predictions</h1>
+<span style="font-size: 13px; color: #A4A4B2">2026</span>
+</div>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px">
+<div style="background: #16161D; border: 1px solid #2A2A35; border-radius: 8px; padding: 12px; display: flex; flex-direction: column; gap: 2px">
+<span style="font-family: 'Titillium Web', sans-serif; font-weight: 900; font-style: italic; font-size: 28px; line-height: 1">186</span>
+<span style="font-size: 12px; color: #A4A4B2">Total points</span>
+</div>
+<div style="background: #16161D; border: 1px solid #2A2A35; border-radius: 8px; padding: 12px; display: flex; flex-direction: column; gap: 2px">
+<span style="font-family: 'Titillium Web', sans-serif; font-weight: 900; font-style: italic; font-size: 28px; line-height: 1">14</span>
+<span style="font-size: 12px; color: #A4A4B2">Exact picks</span>
+</div>
+<div style="background: #16161D; border: 1px solid #2A2A35; border-radius: 8px; padding: 12px; display: flex; flex-direction: column; gap: 2px">
+<span style="font-family: 'Titillium Web', sans-serif; font-weight: 900; font-style: italic; font-size: 28px; line-height: 1; color: #F5C542">1</span>
+<span style="font-size: 12px; color: #A4A4B2">Perfect podium</span>
+</div>
+</div>
+<div style="display: flex; gap: 14px; font-size: 12px; color: #A4A4B2">
+<span style="display: flex; align-items: center; gap: 6px"><span aria-hidden="true" style="width: 10px; height: 10px; border-radius: 2px; background: #3DDC97"></span>Exact · 10</span>
+<span style="display: flex; align-items: center; gap: 6px"><span aria-hidden="true" style="width: 10px; height: 10px; border-radius: 2px; background: #F5C542"></span>On podium · 3</span>
+<span style="display: flex; align-items: center; gap: 6px"><span aria-hidden="true" style="width: 10px; height: 10px; border-radius: 2px; border: 1.5px solid #6E6E7C; box-sizing: border-box"></span>Miss · 0</span>
+</div>
+</header>
+<ul style="list-style: none; margin: 14px 0 0; padding: 0 20px 16px; flex: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 10px">
+<sc-for list="{{races}}" as="race" hint-placeholder-count="3">
+<li style="flex: none; background: #16161D; border: 1px solid #2A2A35; border-radius: 10px; overflow: hidden">
+<div style="display: flex; align-items: center; justify-content: space-between; padding: 12px 14px; border-bottom: 1px solid #24242E">
+<div style="display: flex; flex-direction: column; gap: 2px">
+<span style="font-size: 11px; font-weight: 600; letter-spacing: 0.1em; color: #A4A4B2; text-transform: uppercase">{{race.round}}</span>
+<span style="font-family: 'Titillium Web', sans-serif; font-weight: 700; font-size: 18px; line-height: 1.1">{{race.name}}</span>
+</div>
+<span style="font-family: 'Titillium Web', sans-serif; font-weight: 900; font-style: italic; font-size: 20px; color: {{race.ptsColor}}">+{{race.pts}}</span>
+</div>
+<div style="display: grid; grid-template-columns: 34px minmax(0, 1fr) minmax(0, 1fr) 36px; column-gap: 8px; padding: 8px 14px 0; font-size: 11px; font-weight: 600; letter-spacing: 0.08em; color: #A4A4B2">
+<span></span><span>YOUR PICK</span><span>RESULT</span><span style="text-align: right">PTS</span>
+</div>
+<sc-for list="{{race.rows}}" as="row" hint-placeholder-count="3">
+<div style="display: grid; grid-template-columns: 34px minmax(0, 1fr) minmax(0, 1fr) 36px; column-gap: 8px; align-items: center; padding: 6px 14px">
+<span style="font-family: 'Titillium Web', sans-serif; font-weight: 900; font-style: italic; font-size: 15px; color: {{row.medal}}">{{row.pos}}</span>
+<span style="display: flex; align-items: center; gap: 8px; font-family: 'Titillium Web', sans-serif; font-weight: 700; font-size: 15px">
+<span aria-hidden="true" style="width: 10px; height: 10px; border-radius: 2px; box-sizing: border-box; background: {{row.dot}}; border: 1.5px solid {{row.dotBorder}}"></span>{{row.pick}}</span>
+<span style="font-family: 'Titillium Web', sans-serif; font-weight: 600; font-size: 15px; color: #A4A4B2">{{row.result}}</span>
+<span style="text-align: right; font-family: 'Titillium Web', sans-serif; font-weight: 700; font-size: 15px">{{row.pts}}</span>
+</div>
+</sc-for>
+<sc-if value="{{race.perfect}}" hint-placeholder-val="{{ false }}">
+<div style="margin: 6px 14px 0; padding: 6px 10px; background: #2A2414; border-radius: 4px; font-size: 12px; font-weight: 600; color: #F5C542">Perfect podium bonus +5</div>
+</sc-if>
+<div style="height: 10px"></div>
+</li>
+</sc-for>
+</ul>
+<nav aria-label="Main" style="position: absolute; left: 0; right: 0; bottom: 0; height: 76px; background: #111117; border-top: 1px solid #24242E; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); padding: 0 6px 12px; box-sizing: border-box">
+<a href="Home.dc.html" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; text-decoration: none; color: #9A9AA8; font: 600 11px Inter, sans-serif; border-top: 3px solid transparent"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"></path></svg>Home</a>
+<a href="Predict.dc.html" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; text-decoration: none; color: #9A9AA8; font: 600 11px Inter, sans-serif; border-top: 3px solid transparent"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V4M5 4h12l-2.5 4L17 12H5"></path></svg>Predict</a>
+<a href="Leaderboard.dc.html" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; text-decoration: none; color: #9A9AA8; font: 600 11px Inter, sans-serif; border-top: 3px solid transparent"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8M12 16v5M7 4h10v5a5 5 0 0 1-10 0zM7 6H4v1a3 3 0 0 0 3 3M17 6h3v1a3 3 0 0 1-3 3"></path></svg>Leaders</a>
+<a href="History.dc.html" aria-current="page" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; text-decoration: none; color: #F4F4F6; font: 600 11px Inter, sans-serif; border-top: 3px solid #D7102B"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg>History</a>
+<a href="Profile.dc.html" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; text-decoration: none; color: #9A9AA8; font: 600 11px Inter, sans-serif; border-top: 3px solid transparent"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"></circle><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"></path></svg>Profile</a>
+</nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const medals = ['#F5C542', '#C9CED6', '#D08A4E'];
+    // Sample data: replace with the user's stored predictions and official results
+    const raw = [
+      { round: 'Round 24', name: 'Abu Dhabi GP', pick: ['NOR', 'PIA', 'RUS'], result: ['NOR', 'RUS', 'PIA'] },
+      { round: 'Round 23', name: 'Qatar GP', pick: ['VER', 'NOR', 'PIA'], result: ['PIA', 'NOR', 'RUS'] },
+      { round: 'Round 22', name: 'Las Vegas GP', pick: ['RUS', 'VER', 'LEC'], result: ['RUS', 'VER', 'LEC'] }
+    ];
+    const races = raw.map((r) => {
+      let total = 0;
+      const rows = r.pick.map((code, i) => {
+        const exact = r.result[i] === code;
+        const on = !exact && r.result.includes(code);
+        const pts = exact ? 10 : on ? 3 : 0;
+        total += pts;
+        return {
+          pos: 'P' + (i + 1), medal: medals[i], pick: code, result: r.result[i], pts,
+          dot: exact ? '#3DDC97' : on ? '#F5C542' : 'transparent',
+          dotBorder: exact ? '#3DDC97' : on ? '#F5C542' : '#6E6E7C'
+        };
+      });
+      const perfect = rows.every((x) => x.pts === 10);
+      if (perfect) total += 5;
+      return { ...r, rows, perfect, pts: total, ptsColor: perfect ? '#F5C542' : total > 0 ? '#F4F4F6' : '#A4A4B2' };
+    });
+    return { races };
+  }
+}
+</script>
+</body>
+</html>
